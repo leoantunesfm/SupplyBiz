@@ -1,9 +1,5 @@
 namespace SupplyBiz.Domain.Common;
 
-/// <summary>
-/// Classe base para Value Objects.
-/// Implementa igualdade por valor (comparação de propriedades).
-/// </summary>
 public abstract class ValueObject
 {
     protected abstract IEnumerable<object?> GetEqualityComponents();

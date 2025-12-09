@@ -2,9 +2,6 @@ using SupplyBiz.Domain.Common;
 
 namespace SupplyBiz.Domain.ValueObjects;
 
-/// <summary>
-/// Value Object que representa um endereço completo.
-/// </summary>
 public sealed class Endereco : ValueObject
 {
     public string Logradouro { get; }
@@ -50,17 +47,17 @@ public sealed class Endereco : ValueObject
     private static void ValidarParametros(EnderecoParametros parametros)
     {
         if (string.IsNullOrWhiteSpace(parametros.Logradouro))
-            throw new ArgumentException("Logradouro é obrigatório.");
+            throw new ArgumentException("Logradouro e obrigatorio.");
 
         if (string.IsNullOrWhiteSpace(parametros.Cidade))
-            throw new ArgumentException("Cidade é obrigatória.");
+            throw new ArgumentException("Cidade e obrigatoria.");
 
         if (string.IsNullOrWhiteSpace(parametros.Estado))
-            throw new ArgumentException("Estado é obrigatório.");
+            throw new ArgumentException("Estado e obrigatorio.");
 
         var cepDigitos = ExtrairDigitos(parametros.Cep);
         if (cepDigitos.Length != 8)
-            throw new ArgumentException("CEP inválido.");
+            throw new ArgumentException("CEP invalido.");
     }
 
     private static string ExtrairDigitos(string valor)
@@ -80,10 +77,6 @@ public sealed class Endereco : ValueObject
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de Endereço.
-/// Aplicação do Clean Code: máximo 2 parâmetros por função.
-/// </summary>
 public record EnderecoParametros(
     string Logradouro,
     string Numero,

@@ -2,10 +2,6 @@ using SupplyBiz.Domain.Common;
 
 namespace SupplyBiz.Domain.Entities;
 
-/// <summary>
-/// Entidade que representa um produto no catálogo.
-/// Utilizada como item base nas cotações.
-/// </summary>
 public class Produto : Entity
 {
     public string Codigo { get; private set; }
@@ -65,20 +61,16 @@ public class Produto : Entity
     private static void ValidarParametros(ProdutoParametros parametros)
     {
         if (string.IsNullOrWhiteSpace(parametros.Codigo))
-            throw new ArgumentException("Código é obrigatório.");
+            throw new ArgumentException("Codigo e obrigatorio.");
 
         if (string.IsNullOrWhiteSpace(parametros.Nome))
-            throw new ArgumentException("Nome é obrigatório.");
+            throw new ArgumentException("Nome e obrigatorio.");
 
         if (string.IsNullOrWhiteSpace(parametros.UnidadeMedida))
-            throw new ArgumentException("Unidade de medida é obrigatória.");
+            throw new ArgumentException("Unidade de medida e obrigatoria.");
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação/atualização de Produto.
-/// Aplicação do Clean Code: máximo 2 parâmetros por função.
-/// </summary>
 public record ProdutoParametros(
     string Codigo,
     string Nome,

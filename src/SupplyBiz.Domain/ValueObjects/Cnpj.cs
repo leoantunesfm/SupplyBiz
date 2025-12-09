@@ -2,10 +2,6 @@ using SupplyBiz.Domain.Common;
 
 namespace SupplyBiz.Domain.ValueObjects;
 
-/// <summary>
-/// Value Object que representa um CNPJ válido.
-/// Encapsula validação e formatação.
-/// </summary>
 public sealed class Cnpj : ValueObject
 {
     public string Numero { get; }
@@ -20,7 +16,7 @@ public sealed class Cnpj : ValueObject
         var apenasDigitos = ExtrairDigitos(numero);
 
         if (!ValidarFormato(apenasDigitos))
-            throw new ArgumentException("CNPJ inválido.", nameof(numero));
+            throw new ArgumentException("CNPJ invalido.", nameof(numero));
 
         return new Cnpj(apenasDigitos);
     }

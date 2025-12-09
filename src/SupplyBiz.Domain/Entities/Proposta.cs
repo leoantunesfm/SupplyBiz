@@ -4,10 +4,6 @@ using SupplyBiz.Domain.ValueObjects;
 
 namespace SupplyBiz.Domain.Entities;
 
-/// <summary>
-/// Entidade que representa um item dentro de uma proposta.
-/// Contém referência ao item da cotação com preço e prazo ofertados.
-/// </summary>
 public class ItemProposta : Entity
 {
     public Guid PropostaId { get; private set; }
@@ -44,7 +40,7 @@ public class ItemProposta : Entity
     public void AtualizarPreco(Dinheiro novoPreco)
     {
         if (novoPreco.Valor <= 0)
-            throw new ArgumentException("Preço deve ser maior que zero.");
+            throw new ArgumentException("Preco deve ser maior que zero.");
 
         PrecoUnitario = novoPreco;
         DataAtualizacao = DateTime.UtcNow;
@@ -53,13 +49,13 @@ public class ItemProposta : Entity
     private static void ValidarParametros(ItemPropostaParametros parametros)
     {
         if (parametros.PropostaId == Guid.Empty)
-            throw new ArgumentException("Id da proposta é obrigatório.");
+            throw new ArgumentException("Id da proposta e obrigatorio.");
 
         if (parametros.ItemCotacao is null)
-            throw new ArgumentException("Item da cotação é obrigatório.");
+            throw new ArgumentException("Item da cotacao e obrigatorio.");
 
         if (parametros.PrecoUnitario.Valor <= 0)
-            throw new ArgumentException("Preço unitário deve ser maior que zero.");
+            throw new ArgumentException("Preco unitario deve ser maior que zero.");
 
         if (parametros.Quantidade <= 0)
             throw new ArgumentException("Quantidade deve ser maior que zero.");
@@ -69,9 +65,6 @@ public class ItemProposta : Entity
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de ItemProposta.
-/// </summary>
 public record ItemPropostaParametros(
     Guid PropostaId,
     ItemCotacao ItemCotacao,
@@ -80,13 +73,6 @@ public record ItemPropostaParametros(
     int PrazoEntregaDias,
     string? Observacao);
 
-/// <summary>
-/// Entidade agregadora que representa uma proposta comercial de um fornecedor.
-/// Responde a uma cotação com itens, preços e condições comerciais.
-/// 
-/// Princípios SOLID aplicados:
-/// - SRP: Responsabilidade única de gerenciar a proposta comercial.
-/// </summary>
 public class Proposta : Entity
 {
     public string Codigo { get; private set; }
@@ -180,7 +166,7 @@ public class Proposta : Entity
     public void Cancelar()
     {
         if (Status == StatusProposta.Aceita)
-            throw new InvalidOperationException("Propostas aceitas não podem ser canceladas.");
+            throw new InvalidOperationException("Propostas aceitas nao podem ser canceladas.");
 
         Status = StatusProposta.Cancelada;
         DataAtualizacao = DateTime.UtcNow;
@@ -207,7 +193,7 @@ public class Proposta : Entity
     private void ValidarAlteracaoPermitida()
     {
         if (Status != StatusProposta.Pendente)
-            throw new InvalidOperationException("Alterações permitidas apenas em propostas pendentes.");
+            throw new InvalidOperationException("Alteracoes permitidas apenas em propostas pendentes.");
     }
 
     private void ValidarEnvio()
@@ -219,22 +205,22 @@ public class Proposta : Entity
             throw new InvalidOperationException("Proposta deve ter ao menos um item.");
 
         if (!Cotacao.EstaAberta())
-            throw new InvalidOperationException("Cotação não está aberta para propostas.");
+            throw new InvalidOperationException("Cotacao nao esta aberta para propostas.");
     }
 
     private static void ValidarParametros(PropostaParametros parametros)
     {
         if (parametros.Cotacao is null)
-            throw new ArgumentException("Cotação é obrigatória.");
+            throw new ArgumentException("Cotacao e obrigatoria.");
 
         if (parametros.EmpresaFornecedora is null)
-            throw new ArgumentException("Empresa fornecedora é obrigatória.");
+            throw new ArgumentException("Empresa fornecedora e obrigatoria.");
 
         if (!parametros.EmpresaFornecedora.EhFornecedora())
             throw new ArgumentException("Empresa deve ter papel de fornecedora.");
 
         if (!parametros.Cotacao.FornecedorPodeParticipar(parametros.EmpresaFornecedora))
-            throw new ArgumentException("Fornecedor não pode participar desta cotação.");
+            throw new ArgumentException("Fornecedor nao pode participar desta cotacao.");
 
         if (parametros.ValidadeDias <= 0)
             throw new ArgumentException("Validade deve ser maior que zero dias.");
@@ -246,10 +232,6 @@ public class Proposta : Entity
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de Proposta.
-/// Aplicação do Clean Code: máximo 2 parâmetros por função.
-/// </summary>
 public record PropostaParametros(
     Cotacao Cotacao,
     Empresa EmpresaFornecedora,

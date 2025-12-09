@@ -4,13 +4,6 @@ using SupplyBiz.Domain.ValueObjects;
 
 namespace SupplyBiz.Domain.Entities;
 
-/// <summary>
-/// Entidade central que representa uma organização na plataforma.
-/// Pode atuar como Compradora, Fornecedora ou ambos.
-/// 
-/// Princípio SOLID aplicado: SRP (Single Responsibility)
-/// - Responsabilidade única: gerenciar dados e papéis da empresa.
-/// </summary>
 public class Empresa : Entity
 {
     public string RazaoSocial { get; private set; }
@@ -121,26 +114,22 @@ public class Empresa : Entity
             throw new InvalidOperationException("A empresa a ser homologada deve ter papel de fornecedora.");
 
         if (fornecedor.Id == Id)
-            throw new InvalidOperationException("Uma empresa não pode se homologar.");
+            throw new InvalidOperationException("Uma empresa nao pode se homologar.");
     }
 
     private static void ValidarParametros(EmpresaParametros parametros)
     {
         if (string.IsNullOrWhiteSpace(parametros.RazaoSocial))
-            throw new ArgumentException("Razão social é obrigatória.");
+            throw new ArgumentException("Razao social e obrigatoria.");
 
         if (string.IsNullOrWhiteSpace(parametros.NomeFantasia))
-            throw new ArgumentException("Nome fantasia é obrigatório.");
+            throw new ArgumentException("Nome fantasia e obrigatorio.");
 
         if (string.IsNullOrWhiteSpace(parametros.Cnpj))
-            throw new ArgumentException("CNPJ é obrigatório.");
+            throw new ArgumentException("CNPJ e obrigatorio.");
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de Empresa.
-/// Aplicação do Clean Code: máximo 2 parâmetros por função.
-/// </summary>
 public record EmpresaParametros(
     string RazaoSocial,
     string NomeFantasia,

@@ -3,10 +3,6 @@ using SupplyBiz.Domain.ValueObjects;
 
 namespace SupplyBiz.Domain.Entities;
 
-/// <summary>
-/// Entidade que representa um item dentro de uma cotação.
-/// Contém produto, quantidade e especificações.
-/// </summary>
 public class ItemCotacao : Entity
 {
     public Guid CotacaoId { get; private set; }
@@ -57,19 +53,16 @@ public class ItemCotacao : Entity
     private static void ValidarParametros(ItemCotacaoParametros parametros)
     {
         if (parametros.CotacaoId == Guid.Empty)
-            throw new ArgumentException("Id da cotação é obrigatório.");
+            throw new ArgumentException("Id da cotacao e obrigatorio.");
 
         if (parametros.Produto is null)
-            throw new ArgumentException("Produto é obrigatório.");
+            throw new ArgumentException("Produto e obrigatorio.");
 
         if (parametros.Quantidade <= 0)
             throw new ArgumentException("Quantidade deve ser maior que zero.");
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de ItemCotacao.
-/// </summary>
 public record ItemCotacaoParametros(
     Guid CotacaoId,
     Guid ProdutoId,

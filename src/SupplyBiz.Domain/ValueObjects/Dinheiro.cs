@@ -2,9 +2,6 @@ using SupplyBiz.Domain.Common;
 
 namespace SupplyBiz.Domain.ValueObjects;
 
-/// <summary>
-/// Value Object que representa um valor monetário com moeda.
-/// </summary>
 public sealed class Dinheiro : ValueObject
 {
     public decimal Valor { get; }
@@ -19,10 +16,10 @@ public sealed class Dinheiro : ValueObject
     public static Dinheiro Criar(decimal valor, string moeda = "BRL")
     {
         if (valor < 0)
-            throw new ArgumentException("Valor não pode ser negativo.", nameof(valor));
+            throw new ArgumentException("Valor nao pode ser negativo.", nameof(valor));
 
         if (string.IsNullOrWhiteSpace(moeda))
-            throw new ArgumentException("Moeda é obrigatória.", nameof(moeda));
+            throw new ArgumentException("Moeda e obrigatoria.", nameof(moeda));
 
         return new Dinheiro(Math.Round(valor, 2), moeda.ToUpperInvariant());
     }
@@ -49,7 +46,7 @@ public sealed class Dinheiro : ValueObject
     private void ValidarMesmaMoeda(Dinheiro outro)
     {
         if (Moeda != outro.Moeda)
-            throw new InvalidOperationException("Operação inválida entre moedas diferentes.");
+            throw new InvalidOperationException("Operacao invalida entre moedas diferentes.");
     }
 
     protected override IEnumerable<object?> GetEqualityComponents()

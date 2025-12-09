@@ -3,14 +3,6 @@ using SupplyBiz.Domain.Enums;
 
 namespace SupplyBiz.Domain.Entities;
 
-/// <summary>
-/// Entidade agregadora que representa uma solicitação de cotação.
-/// Gerencia itens, visibilidade, prazos e status do ciclo de vida.
-/// 
-/// Princípios SOLID aplicados:
-/// - SRP: Responsabilidade única de gerenciar o ciclo de vida da cotação.
-/// - OCP: Aberta para extensão (novos status) sem modificação da estrutura base.
-/// </summary>
 public class Cotacao : Entity
 {
     public string Codigo { get; private set; }
@@ -59,7 +51,7 @@ public class Cotacao : Entity
         ValidarAlteracaoPermitida();
 
         if (item.CotacaoId != Id)
-            throw new InvalidOperationException("Item pertence a outra cotação.");
+            throw new InvalidOperationException("Item pertence a outra cotacao.");
 
         _itens.Add(item);
         DataAtualizacao = DateTime.UtcNow;
@@ -114,7 +106,7 @@ public class Cotacao : Entity
     public void IniciarAnalise()
     {
         if (Status != StatusCotacao.Publicada)
-            throw new InvalidOperationException("Apenas cotações publicadas podem entrar em análise.");
+            throw new InvalidOperationException("Apenas cotacoes publicadas podem entrar em analise.");
 
         Status = StatusCotacao.EmAnalise;
         DataAtualizacao = DateTime.UtcNow;
@@ -123,7 +115,7 @@ public class Cotacao : Entity
     public void Finalizar()
     {
         if (Status != StatusCotacao.EmAnalise)
-            throw new InvalidOperationException("Apenas cotações em análise podem ser finalizadas.");
+            throw new InvalidOperationException("Apenas cotacoes em analise podem ser finalizadas.");
 
         Status = StatusCotacao.Finalizada;
         DataAtualizacao = DateTime.UtcNow;
@@ -132,7 +124,7 @@ public class Cotacao : Entity
     public void Cancelar()
     {
         if (Status == StatusCotacao.Finalizada)
-            throw new InvalidOperationException("Cotações finalizadas não podem ser canceladas.");
+            throw new InvalidOperationException("Cotacoes finalizadas nao podem ser canceladas.");
 
         Status = StatusCotacao.Cancelada;
         DataAtualizacao = DateTime.UtcNow;
@@ -163,7 +155,7 @@ public class Cotacao : Entity
     private void ValidarAlteracaoPermitida()
     {
         if (Status != StatusCotacao.Rascunho)
-            throw new InvalidOperationException("Alterações permitidas apenas em cotações em rascunho.");
+            throw new InvalidOperationException("Alteracoes permitidas apenas em cotacoes em rascunho.");
     }
 
     private void ValidarConviteFornecedor(Empresa fornecedor)
@@ -174,37 +166,37 @@ public class Cotacao : Entity
             throw new InvalidOperationException("Empresa deve ter papel de fornecedora.");
 
         if (fornecedor.Id == EmpresaCompradoraId)
-            throw new InvalidOperationException("Empresa compradora não pode ser convidada.");
+            throw new InvalidOperationException("Empresa compradora nao pode ser convidada.");
     }
 
     private void ValidarPublicacao()
     {
         if (Status != StatusCotacao.Rascunho)
-            throw new InvalidOperationException("Apenas cotações em rascunho podem ser publicadas.");
+            throw new InvalidOperationException("Apenas cotacoes em rascunho podem ser publicadas.");
 
         if (!_itens.Any())
-            throw new InvalidOperationException("Cotação deve ter ao menos um item.");
+            throw new InvalidOperationException("Cotacao deve ter ao menos um item.");
 
         if (DataExpiracao <= DateTime.UtcNow)
-            throw new InvalidOperationException("Data de expiração deve ser futura.");
+            throw new InvalidOperationException("Data de expiracao deve ser futura.");
 
         if (EhPrivada() && !_fornecedoresConvidados.Any())
-            throw new InvalidOperationException("Cotações privadas devem ter fornecedores convidados.");
+            throw new InvalidOperationException("Cotacoes privadas devem ter fornecedores convidados.");
     }
 
     private static void ValidarParametros(CotacaoParametros parametros)
     {
         if (string.IsNullOrWhiteSpace(parametros.Titulo))
-            throw new ArgumentException("Título é obrigatório.");
+            throw new ArgumentException("Titulo e obrigatorio.");
 
         if (parametros.EmpresaCompradora is null)
-            throw new ArgumentException("Empresa compradora é obrigatória.");
+            throw new ArgumentException("Empresa compradora e obrigatoria.");
 
         if (!parametros.EmpresaCompradora.EhCompradora())
             throw new ArgumentException("Empresa deve ter papel de compradora.");
 
         if (parametros.DataExpiracao <= DateTime.UtcNow)
-            throw new ArgumentException("Data de expiração deve ser futura.");
+            throw new ArgumentException("Data de expiracao deve ser futura.");
     }
 
     private static string GerarCodigo()
@@ -213,10 +205,6 @@ public class Cotacao : Entity
     }
 }
 
-/// <summary>
-/// Record para agrupar parâmetros de criação de Cotação.
-/// Aplicação do Clean Code: máximo 2 parâmetros por função.
-/// </summary>
 public record CotacaoParametros(
     string Titulo,
     string? Descricao,
